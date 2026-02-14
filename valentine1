@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Письмо для Лизы 💖</title>
+<style>
+:root {
+    --pink: #ff4d6d;
+    --bg-gradient: linear-gradient(135deg, #ffafcc, #ffc8dd);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "San Francisco", sans-serif;
+    background: var(--bg-gradient);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: env(safe-area-inset-top) 20px env(safe-area-inset-bottom);
+    overflow: hidden;
+    text-align: center;
+}
+
+.container {
+    max-width: 350px;
+    width: 100%;
+    position: relative;
+    text-align: center;
+    color: white;
+}
+
+h1 {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.mail {
+    background: rgba(255,255,255,0.25);
+    backdrop-filter: blur(15px);
+    border-radius: 15px;
+    padding: 30px 20px;
+    cursor: pointer;
+    transition: 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.mail:hover {
+    transform: scale(1.05);
+}
+
+.mail-closed::before {
+    content: "📩";
+    font-size: 50px;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.mail-content {
+    display: none;
+    text-align: left;
+    margin-top: 15px;
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+/* Анимация сердечек */
+.heart {
+    position: absolute;
+    font-size: 20px;
+    animation: float 6s linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh) scale(1); opacity: 0; }
+    10% { opacity: 1; }
+    100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>💌 У тебя есть письмо 💌</h1>
+    
+    <div class="mail mail-closed" id="mail">
+        <div class="mail-content" id="mailContent">
+            <p><strong>Лиза, с Днём святого Валентина! 💖</strong></p>
+            <p>Сегодня у тебя официальное право быть самой обаятельной и обаятельно улыбаться 😉✨  
+            Пусть каждый взгляд и каждая мелочь вызывают у тебя улыбку 😊, а неожиданные сюрпризы 🎁 заставляют сердце биться быстрее 💓</p>
+            <p>Желаю, чтобы этот день был полон маленьких радостей, тёплых слов и игривых намёков 😏💬  
+            Пусть кто-то особенный сегодня думает о тебе чаще, чем ты думаешь о нём… и пусть это будет совсем не случайно 💫</p>
+            <p>С праздником, Лиза! 🥂 Ты сияешь ярче любых сердечек ❤️</p>
+        </div>
+        <div id="openHint" style="margin-top:20px; color:white; font-weight:bold;">Нажми здесь, чтобы открыть письмо ✨</div>
+    </div>
+</div>
+
+<script>
+const mail = document.getElementById("mail");
+const mailContent = document.getElementById("mailContent");
+const openHint = document.getElementById("openHint");
+
+mail.addEventListener("click", () => {
+    mailContent.style.display = "block";
+    openHint.style.display = "none";
+});
+
+/* Анимация сердечек */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    heart.style.animationDuration = Math.random() * 3 + 4 + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}
+
+setInterval(createHeart, 400);
+</script>
+
+</body>
+</html>
